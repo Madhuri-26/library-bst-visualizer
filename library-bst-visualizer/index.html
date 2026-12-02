@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Library Management System – BST Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Library Management System</h1>
+    <p>Binary Search Tree visualizer · books are stored by ISBN (smaller → left, larger → right)</p>
+  </header>
+
+  <main>
+    <!-- ============ LEFT: CONTROLS ============ -->
+    <aside class="panel controls">
+      <section>
+        <h2>Add a book</h2>
+        <input id="title" placeholder="Title" />
+        <input id="author" placeholder="Author" />
+        <input id="isbn" placeholder="ISBN (13 digits)" inputmode="numeric" />
+        <button id="btnAdd">Add book</button>
+      </section>
+
+      <section>
+        <h2>Search / Delete by ISBN</h2>
+        <input id="key" placeholder="ISBN (13 digits)" inputmode="numeric" />
+        <div class="row">
+          <button id="btnSearch">Search</button>
+          <button id="btnDelete" class="danger">Delete</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Traversals</h2>
+        <div class="row">
+          <button id="btnIn">Inorder</button>
+          <button id="btnPre">Preorder</button>
+          <button id="btnPost">Postorder</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Animation</h2>
+        <label for="speed">Delay between steps</label>
+        <select id="speed">
+          <option value="1000">Slow (1 s)</option>
+          <option value="600" selected>Normal (0.6 s)</option>
+          <option value="250">Fast (0.25 s)</option>
+          <option value="0">Instant</option>
+        </select>
+        <button id="btnReset" class="ghost">Reset sample data</button>
+      </section>
+    </aside>
+
+    <!-- ============ RIGHT: STATS + TREE ============ -->
+    <div class="main-col">
+      <div class="stats">
+        <div class="stat"><span>Execution time</span><b id="stTime">–</b></div>
+        <div class="stat"><span>Comparisons</span><b id="stCmp">0</b></div>
+        <div class="stat"><span>Nodes visited (steps)</span><b id="stVisited">0</b></div>
+        <div class="stat"><span>Nodes in BST</span><b id="stNodes">0</b></div>
+        <div class="stat"><span>Tree height</span><b id="stHeight">0</b></div>
+      </div>
+      <p class="note">
+        ⏱ The timer measures only the algorithm itself (using <code>performance.now()</code>).
+        The animation delay is added afterwards just so you can watch each step, so it is
+        <b>not</b> part of the execution time. Browsers round timers, so very small values may show as 0.
+      </p>
+
+      <div id="message" class="message">Welcome! Try searching for 9780596517748.</div>
+
+      <div class="panel tree-wrap"><div id="tree"></div></div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h2>Step-by-step log</h2>
+          <ul id="log" class="log"></ul>
+        </div>
+        <div class="panel">
+          <h2>Book details</h2>
+          <div id="details" class="details">Search or click a node to see book details.</div>
+          <h2>Traversal result</h2>
+          <div id="travName" class="muted"></div>
+          <div id="travOut" class="travout">–</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h2>Books in ISBN order (inorder of BST)</h2>
+          <div class="scroll"><table id="tblIsbn"></table></div>
+        </div>
+        <div class="panel">
+          <h2>Books in alphabetical order (by title)</h2>
+          <p class="muted">A separate sorted copy – the BST is not changed.</p>
+          <div class="scroll"><table id="tblTitle"></table></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
